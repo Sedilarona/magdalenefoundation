@@ -16,3 +16,5 @@
 - [x] Family Resources: business guides condensed into in-app sections
 - [x] Dark-only appearance with no light/dark switch
 - [x] Difela tsa Lontone: add the UCCSA hymn link
+
+- [ ] Audit every prompt sent so far and finish anything not yet built
