@@ -15,7 +15,7 @@ export const BOTSWANA_HISTORY: NationalEvent[] = [
   { month: 10, day: 1, year: 1982, title: "University of Botswana established as a national university", category: "Policy" },
   { month: 10, day: 30, year: 2024, title: "General election ends 58 years of BDP rule; UDC wins", category: "Politics" },
   { month: 11, day: 1, year: 2024, title: "Duma Boko sworn in as Botswana's sixth President", category: "National figure" },
-].map((e) => (e.year === 1821 ? { ...e, year: 1921 } : e));
+];
 
 export function nationalEventsFor(date: Date) {
   const m = date.getMonth() + 1, d = date.getDate();
