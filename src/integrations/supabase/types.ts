@@ -28,6 +28,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           announcement_type?: string
           created_at?: string
@@ -72,6 +73,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -99,6 +101,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -137,6 +140,7 @@ export type Database = {
           status: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_by?: string | null
@@ -207,6 +211,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           birth_day?: number | null
@@ -288,6 +293,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           contact_email: string
           created_at?: string
@@ -332,13 +338,14 @@ export type Database = {
           id: string
           max_players: number
           player_ids: string[]
-          players: Json
-          state: Json
+          players: NonNullable<Json>
+          state: NonNullable<Json>
           status: string
           turn_index: number
           updated_at: string
           winner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_id?: string | null
@@ -348,8 +355,8 @@ export type Database = {
           id?: string
           max_players?: number
           player_ids?: string[]
-          players?: Json
-          state?: Json
+          players?: NonNullable<Json>
+          state?: NonNullable<Json>
           status?: string
           turn_index?: number
           updated_at?: string
@@ -364,8 +371,8 @@ export type Database = {
           id?: string
           max_players?: number
           player_ids?: string[]
-          players?: Json
-          state?: Json
+          players?: NonNullable<Json>
+          state?: NonNullable<Json>
           status?: string
           turn_index?: number
           updated_at?: string
@@ -393,6 +400,7 @@ export type Database = {
           points: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_id?: string | null
@@ -437,6 +445,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           created_at?: string
@@ -471,6 +480,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event?: string
@@ -512,6 +522,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           category: string
@@ -551,6 +562,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -566,6 +578,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -595,10 +608,11 @@ export type Database = {
           occupation: string | null
           phone_number: string | null
           services: string[] | null
-          social_links: Json
+          social_links: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -617,7 +631,7 @@ export type Database = {
           occupation?: string | null
           phone_number?: string | null
           services?: string[] | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -639,7 +653,7 @@ export type Database = {
           occupation?: string | null
           phone_number?: string | null
           services?: string[] | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -670,6 +684,7 @@ export type Database = {
           section_title: string | null
           verse_number: number | null
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           chapter_number?: number | null
@@ -703,6 +718,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -748,17 +764,18 @@ export type Database = {
         Row: {
           created_at: string
           family_id: string | null
-          game_state: Json
+          game_state: NonNullable<Json>
           last_label: string | null
           last_route: string | null
           last_seen_at: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_id?: string | null
-          game_state?: Json
+          game_state?: NonNullable<Json>
           last_label?: string | null
           last_route?: string | null
           last_seen_at?: string
@@ -768,7 +785,7 @@ export type Database = {
         Update: {
           created_at?: string
           family_id?: string | null
-          game_state?: Json
+          game_state?: NonNullable<Json>
           last_label?: string | null
           last_route?: string | null
           last_seen_at?: string
@@ -793,6 +810,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_id?: string | null
@@ -824,9 +842,9 @@ export type Database = {
     Functions: {
       accept_family_invite: { Args: { _token: string }; Returns: Json }
       claim_family_member: { Args: { _member_id: string }; Returns: Json }
-      current_family_id: { Args: never; Returns: string }
+      current_family_id: { Args: Record<PropertyKey, never>; Returns: string }
       family_activity_report: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           full_name: string
@@ -845,7 +863,7 @@ export type Database = {
           valid: boolean
         }[]
       }
-      get_my_phone_number: { Args: never; Returns: string }
+      get_my_phone_number: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -854,9 +872,9 @@ export type Database = {
         Returns: boolean
       }
       is_family_admin: { Args: { _family_id: string }; Returns: boolean }
-      is_platform_admin: { Args: never; Returns: boolean }
+      is_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       list_family_names: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           birth_year: string
           full_name: string
@@ -866,7 +884,7 @@ export type Database = {
         }[]
       }
       my_family: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           family_id: string
           family_name: string
@@ -878,7 +896,7 @@ export type Database = {
       }
       record_login: { Args: { _user_agent?: string }; Returns: undefined }
       signup_family_names: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
           gender: string
