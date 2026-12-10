@@ -28,6 +28,7 @@ import { ProfileButton } from "@/components/ProfileButton";
 import { Button } from "@/components/ui/button";
 import { ContinueCard } from "@/components/ContinueCard";
 import { Input } from "@/components/ui/input";
+import { nationalEventsFor } from "@/data/botswanaHistory";
 import {
   Dialog,
   DialogContent,
@@ -523,10 +524,35 @@ const Dashboard = () => {
             <p className="font-display text-sm text-foreground">
               {now.toLocaleDateString(undefined, { month: "long", day: "numeric" })}
             </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              The archive holds no recorded event for today yet. Add a memory and it will appear here
-              for generations to come.
-            </p>
+            {(() => {
+              const { today, month } = nationalEventsFor(now);
+              const list = today.length ? today : month.slice(0, 3);
+              return (
+                <div className="mt-2">
+                  <p className="text-xs uppercase tracking-wide text-gold">
+                    Botswana history {today.length ? "today" : "this month"}
+                  </p>
+                  {list.length ? (
+                    <ul className="mt-1 space-y-2">
+                      {list.map((e) => (
+                        <li key={e.title} className="text-sm text-foreground">
+                          <span className="font-medium">
+                            {today.length ? e.year : `${e.day} ${now.toLocaleDateString(undefined, { month: "short" })} ${e.year}`}
+                          </span>{" "}
+                          — {e.title}
+                          <span className="ml-1 text-xs text-muted-foreground">({e.category})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No national milestone recorded for this month.</p>
+                  )}
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Family memories added to the archive will also appear here.
+                  </p>
+                </div>
+              );
+            })()}
             <Link
               to="/tales"
               className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-gold hover:underline"
